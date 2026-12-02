@@ -21,7 +21,7 @@ description: Naming conventions and patterns for Codama-generated @solana-progra
 | Account size | `get{Account}Size()` | `getMintSize()` |
 | Codec | `get{Type}[Encoder\|Decoder\|Codec]()` | `getMintDecoder()` |
 | PDA derivation | `find{Name}Pda()` | `findAssociatedTokenPda()` |
-| Errors | `{PROGRAM}_ERROR__{NAME}` | `SYSTEM_ERROR__INSUFFICIENT_FUNDS` |
+| Errors | `{PROGRAM}_ERROR__{NAME}` | `SYSTEM_ERROR__ACCOUNT_ALREADY_IN_USE` |
 | Error check | `is{Program}Error()` | `isSystemError()` |
 
 ## Quick Examples
@@ -63,12 +63,13 @@ const [ata] = await findAssociatedTokenPda({
 ### Error Handling
 
 ```ts
-import { isSystemError, SYSTEM_ERROR__INSUFFICIENT_FUNDS } from '@solana-program/system';
+import { unwrapSimulationError } from '@solana/kit';
+import { isSystemError, SYSTEM_ERROR__RESULT_WITH_NEGATIVE_LAMPORTS } from '@solana-program/system';
 
 try {
-  await sendTransaction(tx);
+  await sendAndConfirm(signed, { commitment: 'confirmed' });
 } catch (e) {
-  if (isSystemError(e, SYSTEM_ERROR__INSUFFICIENT_FUNDS)) {
+  if (isSystemError(unwrapSimulationError(e), message, SYSTEM_ERROR__RESULT_WITH_NEGATIVE_LAMPORTS)) {
     console.error('Not enough SOL');
   }
 }

@@ -138,12 +138,13 @@ await sendAndConfirm(signed, { commitment: 'confirmed' });
 ## Error Handling
 
 ```ts
-import { isSystemError, SYSTEM_ERROR__INSUFFICIENT_FUNDS } from '@solana-program/system';
+import { unwrapSimulationError } from '@solana/kit';
+import { isSystemError, SYSTEM_ERROR__RESULT_WITH_NEGATIVE_LAMPORTS } from '@solana-program/system';
 
 try {
-  await sendTransaction(tx);
+  await sendAndConfirm(signed, { commitment: 'confirmed' });
 } catch (e) {
-  if (isSystemError(e, SYSTEM_ERROR__INSUFFICIENT_FUNDS)) {
+  if (isSystemError(unwrapSimulationError(e), message, SYSTEM_ERROR__RESULT_WITH_NEGATIVE_LAMPORTS)) {
     console.error('Not enough SOL for transfer');
   }
 }
