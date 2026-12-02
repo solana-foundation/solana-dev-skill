@@ -197,12 +197,23 @@ fn test_instruction() {
 ### Token Helpers and CU Benchmarking
 
 ```rust
+use mollusk_svm_account::{Mint, TokenAccount};
 use mollusk_svm_programs_token::token;
+
 token::add_program(&mut mollusk);
-// Both helpers take the unpacked `spl_token_interface::state` struct and return an `Account`
-// that is rent-exempt and owned by the token program.
-let mint_account = token::create_account_for_mint(mint_data);
-let token_account = token::create_account_for_token_account(token_account_data);
+
+// Builders return the `(Pubkey, Account)` pair Mollusk takes, funded rent-exempt and owned
+// by the token program, so they pass the default rent-exemption checks.
+let mint: (Pubkey, Account) = Mint::initialized(mint_address)
+    .decimals(6)
+    .supply(1_000_000)
+    .mint_authority(authority)
+    .into();
+let token_account: (Pubkey, Account) = TokenAccount::initialized(token_address)
+    .mint(mint_address)
+    .owner(owner)
+    .balance(500_000)
+    .into();
 ```
 
 The compute unit bencher lives in its own crate (`cargo add --dev mollusk-svm-bencher`). Each
