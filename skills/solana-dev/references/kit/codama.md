@@ -62,9 +62,6 @@ const [ata] = await findAssociatedTokenPda({
 
 ### Error Handling
 
-The second argument is the transaction message that was sent; the helper uses it to confirm the
-failing instruction targets this program.
-
 ```ts
 import { isSystemError, SYSTEM_ERROR__RESULT_WITH_NEGATIVE_LAMPORTS } from '@solana-program/system';
 
