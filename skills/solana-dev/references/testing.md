@@ -216,8 +216,9 @@ let token_account: (Pubkey, Account) = TokenAccount::initialized(token_address)
     .into();
 ```
 
-The compute unit bencher lives in its own crate (`cargo add --dev mollusk-svm-bencher`). Each
-bench is a `(name, &instruction, &accounts)` tuple, and nothing runs until `execute()`:
+The compute unit bencher lives in its own crate (`cargo add --dev mollusk-svm-bencher`, same
+version as `mollusk-svm`). Each bench is a `(name, &instruction, &accounts)` tuple, and nothing
+runs until `execute()`:
 
 ```rust
 use mollusk_svm_bencher::MolluskComputeUnitBencher;
