@@ -22,7 +22,7 @@ description: Naming conventions and patterns for Codama-generated @solana-progra
 | Codec | `get{Type}[Encoder\|Decoder\|Codec]()` | `getMintDecoder()` |
 | PDA derivation | `find{Name}Pda()` | `findAssociatedTokenPda()` |
 | Errors | `{PROGRAM}_ERROR__{NAME}` | `SYSTEM_ERROR__ACCOUNT_ALREADY_IN_USE` |
-| Error check | `is{Program}Error(error, transactionMessage, code?)` | `isSystemError()` |
+| Error check | `is{Program}Error()` | `isSystemError()` |
 
 ## Quick Examples
 
