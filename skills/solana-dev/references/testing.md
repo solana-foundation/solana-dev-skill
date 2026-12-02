@@ -119,6 +119,7 @@ svm.warp_to_slot(5000);
 
 // Configure compute budget. `with_*` methods are builders that take and return the
 // LiteSVM, so reassign the result (or chain them on `LiteSVM::new()`).
+// `false` leaves SIMD-0268 off, matching LiteSVM's default feature set.
 let mut compute_budget = ComputeBudget::new_with_defaults(false);
 compute_budget.compute_unit_limit = 400_000;
 svm = svm.with_compute_budget(compute_budget);
