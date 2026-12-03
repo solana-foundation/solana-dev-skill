@@ -34,7 +34,7 @@ The [skills CLI](https://www.skills.sh/) detects your installed agents and insta
 Install with the [GitHub CLI](https://cli.github.com/manual/gh_skill_install):
 
 ```bash
-gh skill install solana-foundation/solana-dev-skill
+gh skill install solana-foundation/solana-dev-skill solana-dev
 ```
 
 ### Install script
