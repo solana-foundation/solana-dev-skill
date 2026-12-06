@@ -573,7 +573,7 @@ For any other MCP-compatible tool, use the stdio transport with command `surfpoo
 
 ## Cheatcodes Overview
 
-Surfpool exposes 26 `surfnet_*` JSON-RPC methods on the same port as the standard Solana RPC:
+Surfpool exposes `surfnet_*` JSON-RPC methods on the same port as the standard Solana RPC:
 
 ### Account Manipulation
 - `surfnet_setAccount` — set lamports, data, owner, executable flag on any account
