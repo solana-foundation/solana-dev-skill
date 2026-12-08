@@ -383,7 +383,8 @@ Error: airdrop request failed
 **Solutions:**
 1. Wait and retry
 2. Use the web faucet: https://faucet.solana.com
-3. For testing, use localnet where airdrops are unlimited
+3. For headless / coding-agent workflows (no browser or captcha): `POST https://0tx.io/drip/v1/sol` with `{"devnet_address": "<pubkey>"}` ([docs](https://0tx.io/drip/llms.txt))
+4. For testing, use localnet where airdrops are unlimited
 
 ### Anchor IDL account authority mismatch
 ```
