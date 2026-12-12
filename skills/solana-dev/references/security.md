@@ -420,11 +420,15 @@ Token-2022 is not an upgrade to SPL Token. It's a different program with differe
 
 ### Transfer Fee Accounting
 
-**Risk**: Token-2022 lets a mint charge fees on every transfer. The fee is deducted from the receiver's end, not the sender's.
+**Risk**: Token-2022 [withholds the transfer fee](https://solana.com/docs/tokens/extensions/transfer-fees) on the destination account, separately from its spendable `amount`.
 
-**Attack**: You send 100. The receiver gets 80. Your protocol logs 100 received. Now the user withdraws 100. The vault sends 100 and pays another 20 in fees. Vault balance: down 20. Protocol didn't lose a trade — it lost money on bookkeeping.
+**Example**: A user deposits 100 base units into a vault. The mint charges 2% with a maximum fee of 10 units. The sender spends 100, but the vault can spend only 98 of those units. Crediting 100 leaves the vault short by 2 before any withdrawal.
 
-**Prevention**: Every instruction that moves a fee-bearing token needs delta-aware accounting. Pre-calculate the fee. Or measure balance before and after. Never assume 1:1.
+**Prevention**: For deposits, snapshot the vault's `amount` before the transfer CPI and credit the checked difference after it.
+
+- **Anchor 1.2.x**: Call `vault.reload()?` on the destination `InterfaceAccount<TokenAccount>` before reading its new `amount`.
+- **Pinocchio**: Drop the account data borrow before the CPI, then borrow again and decode the updated token account.
+- **LiteSVM regression test**: Start with a nonempty vault. For the deposit above, assert the sender loses 100, the vault's `amount` and depositor credit each increase by 98, and `TransferFeeAmount.withheld_amount` increases by 2. Repeat with zero fees and expect the full 100 to be credited.
 
 ---
 
@@ -530,7 +534,7 @@ One missing check = one critical.
 
 ## Token-2022 Audit Checklist
 
-- [ ] Transfer fee active? Audit every balance delta
+- [ ] Transfer fee active? Check deposit credits against the [spendable balance delta](#transfer-fee-accounting) and verify net withdrawal receipts
 - [ ] Permanent delegate? Validate full authority trust model
 - [ ] MintCloseAuthority? Check for reinitialization history
 - [ ] Using `transfer` instead of `transfer_checked`? Replace it
