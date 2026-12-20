@@ -317,9 +317,10 @@ describe('deposit flow', () => {
     });
 
     it('handles time-dependent logic via timeTravel', async () => {
-        // Jump 30 days ahead; returns the resulting EpochInfo
+        // Jump 30 days ahead; returns the resulting EpochInfo.
+        // absoluteTimestamp is in milliseconds (like Date.now()), not seconds.
         const epochInfo = await client.cheatcodes
-            .timeTravel({ absoluteTimestamp: Math.floor(Date.now() / 1000) + 30 * 86_400 })
+            .timeTravel({ absoluteTimestamp: Date.now() + 30 * 86_400_000 })
             .send();
         expect(epochInfo.absoluteSlot).toBeGreaterThan(0n);
         // Assert unlock/vesting/expiry behavior here
