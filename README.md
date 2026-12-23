@@ -101,7 +101,7 @@ skills/solana-dev/
     └── surfpool/
         ├── overview.md              # Surfpool local network guide
         ├── kit-plugin.md            # @solana/surfpool/kit — embedded surfnet behind a Kit client
-        └── cheatcodes.md            # Surfpool cheatcodes reference (26 surfnet_* methods)
+        └── cheatcodes.md            # Surfpool cheatcodes reference (surfnet_* methods)
 ```
 
 ## Usage

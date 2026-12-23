@@ -23,7 +23,7 @@ description: A testing pyramid for Solana programs using LiteSVM and Mollusk for
 2. **Integration tests (realistic state, full RPC)**: Surfpool — CLI-spawned or embedded via the `@solana/surfpool` SDK
 3. **Cluster smoke tests**: devnet/testnet/mainnet as needed
 
-Surfpool is the centerpiece for integration testing: sub-second startup, lazy mainnet forking, 26 `surfnet_*` cheatcodes, transaction profiling, and an embeddable SDK so tests need no external daemon.
+Surfpool is the centerpiece for integration testing: sub-second startup, lazy mainnet forking, `surfnet_*` cheatcodes, transaction profiling, and an embeddable SDK so tests need no external daemon.
 
 ## Unit Tests: LiteSVM
 
@@ -233,7 +233,7 @@ MolluskComputeUnitBencher::new(mollusk)
 
 ## Integration Tests: Surfpool
 
-Surfpool (repo: [solana-foundation/surfpool](https://github.com/solana-foundation/surfpool), docs: [docs.surfpool.run](https://docs.surfpool.run)) provides a local surfnet — a drop-in replacement for `solana-test-validator` with lazy mainnet forking and 26 cheatcode RPC methods.
+Surfpool (repo: [solana-foundation/surfpool](https://github.com/solana-foundation/surfpool), docs: [docs.surfpool.run](https://docs.surfpool.run)) provides a local surfnet — a drop-in replacement for `solana-test-validator` with lazy mainnet forking and `surfnet_*` cheatcode RPC methods.
 
 ### When to Use Surfpool
 

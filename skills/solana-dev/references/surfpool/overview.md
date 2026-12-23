@@ -29,7 +29,7 @@ Surfpool ([solana-foundation/surfpool](https://github.com/solana-foundation/surf
 Key differences from `solana-test-validator`:
 - **Instant startup** — no genesis ledger to bootstrap; the SVM runs in-process.
 - **Mainnet state on demand** — accounts are lazily fetched from a remote RPC and cached locally. No need to pre-clone accounts.
-- **Cheatcodes** — 26 `surfnet_*` RPC methods to manipulate time, accounts, programs, and scenarios without restarting.
+- **Cheatcodes** — `surfnet_*` RPC methods to manipulate time, accounts, programs, and scenarios without restarting.
 - **Transaction profiling** — compute-unit estimation with before/after account snapshots.
 - **Scenario system** — override protocol state (Pyth, Jupiter, Raydium, etc.) to simulate market conditions.
 - **Embedded SDK** — run a full surfnet in-process from tests via `@solana/surfpool` (TS) or `surfpool-sdk` (Rust).
@@ -184,7 +184,7 @@ See [kit-plugin.md](kit-plugin.md) for the full plugin reference and [testing.md
 | RPC server | Full JSON-RPC on port 8899 | Full JSON-RPC on port 8899 | No RPC server (bankrun has limited BanksClient) |
 | WebSocket support | Yes (port 8900) | Yes | No |
 | Mainnet state | Lazy clone on first access | Manual `--clone` per account | Manual account setup |
-| Account manipulation | 26 cheatcode RPC methods | None (restart + `--account` files) | Direct `set_account()` in-process |
+| Account manipulation | `surfnet_*` cheatcode RPC methods | None (restart + `--account` files) | Direct `set_account()` in-process |
 | Time control | `surfnet_timeTravel`, `pauseClock`, `resumeClock` | `--slots-per-epoch`, warp via CLI | `warp_to_slot()` in-process |
 | Transaction profiling | Built-in CU profiling with snapshots | None | None |
 | Program hot-reload | `--watch` flag | Restart required | Restart required |
@@ -573,7 +573,7 @@ For any other MCP-compatible tool, use the stdio transport with command `surfpoo
 
 ## Cheatcodes Overview
 
-Surfpool exposes 26 `surfnet_*` JSON-RPC methods on the same port as the standard Solana RPC:
+Surfpool exposes `surfnet_*` JSON-RPC methods on the same port as the standard Solana RPC:
 
 ### Account Manipulation
 - `surfnet_setAccount` — set lamports, data, owner, executable flag on any account

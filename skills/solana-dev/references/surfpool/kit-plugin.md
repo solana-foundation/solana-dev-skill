@@ -103,7 +103,7 @@ The plugin does **not** install an `identity`. Add one with `.use(identity(...))
 
 ## Typed Cheatcodes
 
-Cheatcodes bypass the normal transaction flow — they apply instantly, consume no blockhash, and pay no fees, which is exactly what test setup wants. `client.cheatcodes` exposes all 26 as a typed RPC.
+Cheatcodes bypass the normal transaction flow — they apply instantly, consume no blockhash, and pay no fees, which is exactly what test setup wants. `client.cheatcodes` exposes them as a typed RPC.
 
 Method names drop the `surfnet_` prefix (`surfnet_pauseClock` → `client.cheatcodes.pauseClock()`), and responses arrive already unwrapped from their `{ context, value }` envelope.
 

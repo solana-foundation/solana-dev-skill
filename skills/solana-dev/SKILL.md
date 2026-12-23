@@ -1,6 +1,6 @@
 ---
 name: solana-dev
-description: 'Use when user asks to "build a Solana dapp", "write an Anchor program", "create a token", "debug Solana errors", "set up wallet connection", "test my Solana program", "fuzz my Solana program", "deploy to devnet", "send a v1 transaction", "support larger transactions", "fix maxSupportedTransactionVersion", or "explain Solana concepts" (rent, accounts, PDAs, CPIs). Also for program architecture (state layout, compute units, throughput, naming), quick on-chain lookups via public RPC + curl, gasless or sponsored-fee transactions (Kora), server-side signing with KMS/Turnkey/Privy/Fireblocks (Solana Keychain), and issuing stablecoins or allowlisted tokens (Mosaic). Covers wallets, Anchor/Pinocchio, Codama clients, Surfpool/LiteSVM/Mollusk testing, security review, and v1 transactions (SIMD-0385). Prefers @solana/kit 8 plugin clients building transaction v1 by default, @solana/kit-plugin-wallet + @solana/react for wallets, web3.js v3 as the legacy migration target, and Surfpool for local networks.'
+description: 'Solana development: dapps, wallet connection, Anchor and Pinocchio programs, tokens (SPL, Token-2022, confidential transfers), transactions (v1 / SIMD-0385, maxSupportedTransactionVersion errors), Codama clients, testing and fuzzing (Surfpool, LiteSVM, Mollusk), security reviews, deploys, concepts (rent, accounts, PDAs, CPIs), toolchain errors (GLIBC, Anchor or CLI upgrades), web3.js v1 migration, RPC lookups, gasless fees (Kora), server-side signing with KMS/Turnkey/Privy/Fireblocks (Keychain), and stablecoin issuance (Mosaic). Use for any Solana code, error, or question.'
 license: MIT
 compatibility: Requires Node.js 20.18+, Rust toolchain, Solana CLI, Anchor CLI
 metadata:
@@ -9,23 +9,6 @@ metadata:
 ---
 
 # Solana Development Skill
-
-## What this Skill is for
-Use this Skill when the user asks for:
-- Solana dApp UI work (React / Next.js)
-- Wallet connection + signing flows
-- Transaction building / sending / confirmation UX
-- Transaction v1 / larger transactions (SIMD-0385) — the default format for new code; sending, reading, indexing
-- On-chain program development (Anchor or Pinocchio)
-- Program architecture — state layout, PDA seed conventions, naming, parallelization, cranks, vault topology
-- Client SDK generation (typed program clients)
-- Local testing (Surfpool, LiteSVM, Mollusk) and fuzz testing (Trident, cargo-fuzz)
-- Security hardening and audit-style reviews
-- Confidential transfers (Token-2022 ZK extension)
-- Gasless / sponsored-fee transactions (Kora), server-side signing with KMS / MPC / managed wallets (Solana Keychain), regulated token issuance (Mosaic)
-- **Toolchain setup, version mismatches, GLIBC errors, dependency conflicts**
-- **Upgrading Anchor/Solana CLI versions, migration between versions**
-- **Migrating web3.js v1 code to web3.js v3 or Kit**
 
 ## Default stack decisions (opinionated)
 
@@ -69,7 +52,7 @@ Use this Skill when the user asks for:
 
 5) **Testing (Surfpool-centered)**
 - Unit tests: LiteSVM (in-process, Rust/TS) or Mollusk (Rust instruction harness).
-- Integration tests: **Surfpool** — mainnet forking with lazy account cloning, 26 `surfnet_*` cheatcodes (time travel, account/token state, oracle scenarios, CU profiling), embeddable in-process via the `@solana/surfpool` SDK, and the default `anchor test` runner in Anchor 1.0+.
+- Integration tests: **Surfpool** — mainnet forking with lazy account cloning, `surfnet_*` cheatcodes (time travel, account/token state, oracle scenarios, CU profiling), embeddable in-process via the `@solana/surfpool` SDK, and the default `anchor test` runner in Anchor 1.0+.
 - In TypeScript, boot the surfnet through the Kit plugin: `await createClient().use(surfpool())` from `@solana/surfpool/kit` installs a pre-funded payer, the RPC stack, and a typed `client.cheatcodes` — see [surfpool/kit-plugin.md](references/surfpool/kit-plugin.md).
 - Use solana-test-validator only when you need full validator runtime fidelity not emulated by Surfpool.
 
@@ -188,6 +171,9 @@ Surfpool also ships its own MCP server (`surfpool mcp`, stdio) for driving local
 - Kit Plugins & Composition: [kit/plugins.md](references/kit/plugins.md) — ready-to-use clients, wallet plugin, custom composition, available plugins
 - **Transaction v1 / larger transactions (SIMD-0385):** [transactions-v1.md](references/transactions-v1.md) — plugin-client `transactionConfig: { version: 1 }`, `maxSupportedTransactionVersion: 1` reads, indexing, manual `pipe()` fallback
 - Kit Advanced: [kit/advanced.md](references/kit/advanced.md) — manual transactions, direct RPC, building plugins, domain-specific clients
+- Kit accounts + codecs: [kit/accounts.md](references/kit/accounts.md), [kit/codecs.md](references/kit/codecs.md) — fetching/decoding accounts, encoding data
+- Kit program plugins: [system](references/kit/programs/system.md), [token](references/kit/programs/token.md), [token-2022](references/kit/programs/token-2022.md), [compute-budget](references/kit/programs/compute-budget.md); Codama clients: [kit/codama.md](references/kit/codama.md)
+- **Kit type errors + runtime pitfalls** (plugin ordering, signer types, lifetimes): [kit/gotchas.md](references/kit/gotchas.md)
 - UI + wallet + hooks: [frontend.md](references/frontend.md) — app setup, wallet connection, sending, live balances
 - Kit React bindings (@solana/react): [kit/react.md](references/kit/react.md) — ClientProvider, typed useClient, data hooks, wallet hook reference
 - Legacy web3.js routing (v3 status + migration skill): [kit-web3-interop.md](references/kit-web3-interop.md)
