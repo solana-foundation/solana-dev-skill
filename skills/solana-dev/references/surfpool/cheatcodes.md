@@ -150,6 +150,8 @@ In TypeScript the same calls are `client.cheatcodes.deriveConfidentialKeys(...)`
 
 `[{"absoluteTimestamp": u64} | {"absoluteSlot": u64} | {"absoluteEpoch": u64}]` — returns the resulting `EpochInfo`.
 
+`absoluteTimestamp` is a UNIX timestamp in **milliseconds** (like JavaScript `Date.now()`), but the `Clock` sysvar that programs read is in **seconds**, so multiply a value taken from it by 1000. The clock only moves forward: a target in the past is rejected (a seconds value reads as a time in 1970 and fails with a "past timestamp" error).
+
 ```bash
 curl -X POST http://127.0.0.1:8899 -H "Content-Type: application/json" \
   -d '{"jsonrpc":"2.0","id":1,"method":"surfnet_timeTravel","params":[{"absoluteSlot":250000000}]}'
