@@ -187,6 +187,8 @@ const triggerCases: TestCase[] = [
   { prompt: "Sign Solana transactions from my backend with AWS KMS", expected: true },
   { prompt: "Use a Turnkey wallet as the fee payer for my Solana bot", expected: true },
   { prompt: "Issue a USD stablecoin on Solana with a blocklist", expected: true },
+  { prompt: "Audit my Anchor 1.2 vault's deposit accounting for Token-2022 transfer fees", expected: true },
+  { prompt: "Write a LiteSVM test for the balance after a transfer CPI in my Pinocchio program", expected: true },
   // ❌ Should NOT trigger
   { prompt: "Build me a React app", expected: false },
   { prompt: "How do I use the Claude API?", expected: false },
