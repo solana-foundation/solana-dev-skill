@@ -378,10 +378,10 @@ pub struct MyInstruction<'info> {
 Error: airdrop request failed
 ```
 
-**Cause:** Rate limiting on devnet/testnet.
+**Cause:** The public devnet and testnet RPC endpoints return HTTP `410 Gone` for airdrops. The CLI can report this as a rate limit.
 
 **Solutions:**
-1. Wait and retry
+1. For headless devnet workflows, see the Agent Faucets section of the [Solana Cookbook](https://solana.com/developers/cookbook/development/airdrops-and-faucets).
 2. Use the web faucet: https://faucet.solana.com
 3. For testing, use localnet where airdrops are unlimited
 
