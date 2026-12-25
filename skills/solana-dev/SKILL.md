@@ -24,9 +24,11 @@ metadata:
 - Manual `pipe()` + `createTransactionMessage({ version: 1 })` is the low-level alternative for when you need control over every step (custom lifetimes, offline signing, bespoke planners) — see [kit/advanced.md](references/kit/advanced.md). It is not the default path.
 - Default to `signer()` / `signerFromFile()` / `generatedSigner()` from
   `@solana/kit-plugin-signer` — they set both `payer` and `identity` to the same keypair (the
-  common case). For fresh local/devnet signers, install the RPC/LiteSVM plugin after
-  `generatedSigner()`, then fund with `airdropSigner(...)`. Reach for the role-specific variants
-  (`payer()` + `identity()`) only when fees and authority must come from different keypairs.
+  common case). Reach for the role-specific variants (`payer()` + `identity()`) only when fees
+  and authority must come from different keypairs.
+- For local testing, install the local RPC or LiteSVM plugin after `generatedSigner()`, then
+  fund with `airdropSigner(...)`. The default public devnet RPC returns HTTP `410 Gone` for
+  `requestAirdrop`. See [devnet funding options](references/common-errors.md#solana-airdrop-fails).
 - Server-side signers (backends, bots, agents, treasuries) come from Solana Keychain, not keypair
   files: `keychainSigner({ backend: 'aws-kms', ... })` from `@solana/keychain-kit-plugin` in place
   of `signer()`. See [keychain.md](references/keychain.md).
