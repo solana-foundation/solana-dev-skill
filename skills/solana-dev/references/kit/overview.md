@@ -42,7 +42,7 @@ import { signerFromFile } from '@solana/kit-plugin-signer';
 // `signerFromFile` sets BOTH payer and identity to the loaded keypair (the common case).
 // Other options:
 //   - `signer(existingSigner)`              // explicit signer you already hold
-//   - `generatedSigner()` + `airdropSigner(lamports(n))` // fresh local/devnet signer, funded after RPC is installed
+//   - `generatedSigner()` + `airdropSigner(lamports(n))` // fresh local signer, funded after RPC is installed
 //   - `payer(...)` + `identity(...)`        // when fees and authority come from different keypairs
 const client = await createClient()
   .use(signerFromFile('~/.config/solana/id.json'))
@@ -70,7 +70,9 @@ await client.sendTransaction([myInstruction]);
 
 `transactionConfig.version` defaults to `0` when omitted — always pass `version: 1` for new code. On v1 the priority fee is `priorityFeeLamports` (a total); legacy/v0 use `microLamportsPerComputeUnit` (a per-CU price). The client reserves the compute unit and loaded-accounts-data-size limits and fills them by simulation before sending.
 
-`solanaDevnetRpc()` defaults to `https://api.devnet.solana.com` and bundles airdrop. `solanaMainnetRpc({ rpcUrl })` is type-narrowed to a mainnet URL — no devnet-only methods like `airdrop`.
+`solanaDevnetRpc()` exposes `client.airdrop`, but its default endpoint (`https://api.devnet.solana.com`) returns HTTP `410 Gone` for `requestAirdrop`. To fund a devnet signer, see [devnet funding options](../common-errors.md#solana-airdrop-fails).
+
+`solanaMainnetRpc({ rpcUrl })` is type-narrowed to a mainnet URL — no devnet-only methods like `airdrop`.
 
 ### Testing with LiteSVM
 
@@ -106,7 +108,7 @@ After applying `solanaRpc` / `solanaLocalRpc` / `solanaDevnetRpc` / `solanaMainn
 | `client.sendTransactions(plan)` | Execute a planned multi-tx plan |
 | `client.planTransaction(s)` | Plan without executing |
 | `client.getMinimumBalance(dataSize)` | Rent-exempt minimum lamports |
-| `client.airdrop(address, lamports)` | Faucet (devnet/local/litesvm only) |
+| `client.airdrop(address, lamports)` | Fund via LiteSVM, local RPC, or a devnet RPC that supports airdrops |
 | `client.svm` | LiteSVM instance (litesvm plugin only) |
 
 `solanaRpc({ ... })` accepts `rpcUrl` (required) plus `rpcSubscriptionsUrl`, `transactionConfig` (transaction version, priority fee, `estimateResourceLimits`), `maxConcurrency`, `skipPreflight`, and the underlying `rpcConfig` / `rpcSubscriptionsConfig`. See [plugins.md](plugins.md) for the full options table, plugin catalog, and custom composition.
